@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gooddot Green Fighter Card Generator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+  <!-- html2canvas for card download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <!-- Background Decoration -->
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+  <div class="bg-blur bg-blur-3"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <svg class="logo-svg" viewBox="0 0 100 100" width="40" height="40">
+        <path d="M50,15 C65,15 80,25 80,45 C80,70 50,90 50,90 C50,90 20,70 20,45 C20,25 35,15 50,15 Z" fill="none" stroke="var(--primary-color)" stroke-width="6"/>
+        <path d="M50,25 C58,25 66,30 66,42 C66,57 50,75 50,75 C50,75 34,57 34,42 C34,30 42,25 50,25 Z" fill="var(--primary-color)"/>
+        <path d="M50,32 C45,38 45,46 50,52 C55,46 55,38 50,32 Z" fill="#ffffff"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">good<b>dot</b></span>
+        <span class="brand-tagline">Save Lives, Enjoy The Taste</span>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge-online">● Live Card Designer</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+    
+    <!-- Left Panel: Customizer Form -->
+    <section class="panel-customizer">
+      <div class="panel-header">
+        <h2>Card Customizer</h2>
+        <p>Personalize your Green Fighter credentials</p>
+      </div>
+
+      <form id="card-form" class="customizer-form" onsubmit="event.preventDefault();">
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="input-name">Your Full Name</label>
+          <input type="text" id="input-name" placeholder="Enter name" value="Green Fighter" maxlength="25">
+        </div>
+
+        <!-- ID Input with Randomizer -->
+        <div class="form-group">
+          <label for="input-id">Fighter Serial Code</label>
+          <div class="input-with-button">
+            <input type="text" id="input-id" readonly value="GD-GF-2026-8842">
+            <button type="button" id="btn-regen-id" class="btn-icon" title="Regenerate ID">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rank Dropdown -->
+        <div class="form-group">
+          <label for="input-rank">Green Fighter Rank</label>
+          <select id="input-rank">
+            <option value="rank1" data-saved="10" selected>Rank 1: Sprout Cadet (Saved 10 lives)</option>
+            <option value="rank2" data-saved="50">Rank 2: Eco Defender (Saved 50 lives)</option>
+            <option value="rank3" data-saved="150">Rank 3: Kindness Sentinel (Saved 150 lives)</option>
+            <option value="rank4" data-saved="500">Rank 4: Compassion Captain (Saved 500 lives)</option>
+            <option value="rank5" data-saved="1000">Rank 5: Green Guardian (Saved 1,000 lives)</option>
+            <option value="rank6" data-saved="5000">Rank 6: Green Fighter Supreme (Saved 5,000+ lives)</option>
+          </select>
+        </div>
+
+        <!-- Best Product Dropdown -->
+        <div class="form-group">
+          <label for="input-best-product">Best Product for You</label>
+          <select id="input-best-product">
+            <option value="Vegicken Chunks" selected>Vegicken Chunks (Curries & Stir-fry)</option>
+            <option value="Proteiz">Proteiz (High Protein Soy Slices)</option>
+            <option value="Vegetarian Biryani">Vegetarian Biryani (Aromatic Classic)</option>
+            <option value="Unspiced Tikka">Unspiced Tikka (Barbeque Starter)</option>
+            <option value="Eggless Bhurji">Eggless Bhurji (Scramble Alternative)</option>
+            <option value="Plant Protein Bites">Plant Protein Bites (Crispy snacks)</option>
+            <option value="Veg Meat Curry">Veg Meat Curry (Spicy Traditional)</option>
+          </select>
+        </div>
+
+        <!-- Fav Product Dropdown -->
+        <div class="form-group">
+          <label for="input-fav-product">Your Favorite Product</label>
+          <select id="input-fav-product">
+            <option value="Vegicken Chunks">Vegicken Chunks</option>
+            <option value="Proteiz" selected>Proteiz</option>
+            <option value="Vegetarian Biryani">Vegetarian Biryani</option>
+            <option value="Unspiced Tikka">Unspiced Tikka</option>
+            <option value="Eggless Bhurji">Eggless Bhurji</option>
+            <option value="Plant Protein Bites">Plant Protein Bites</option>
+            <option value="Veg Meat Curry">Veg Meat Curry</option>
+          </select>
+        </div>
+
+        <!-- Profile Photo / Avatar Source Toggle -->
+        <div class="form-group">
+          <label>Profile Picture</label>
+          <div class="avatar-source-selector">
+            <button type="button" id="btn-source-avatar" class="source-tab active">Animal Avatars</button>
+            <button type="button" id="btn-source-upload" class="source-tab">Custom Upload</button>
+          </div>
+
+          <!-- Predefined Avatars Grid -->
+          <div id="predefined-avatars-container" class="avatars-grid">
+            <div class="avatar-option active" data-avatar-id="avatar-panda" title="Green Panda">
+              <svg viewBox="0 0 100 100" width="48" height="48">
+                <!-- Panda Ears -->
+                <circle cx="28" cy="28" r="14" fill="#2d3748" />
+                <circle cx="72" cy="28" r="14" fill="#2d3748" />
+                <!-- Head -->
+                <circle cx="50" cy="55" r="32" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+                <!-- Eye Patches -->
+                <ellipse cx="38" cy="50" rx="10" ry="12" fill="#2d3748" transform="rotate(-15 38 50)" />
+                <ellipse cx="62" cy="50" rx="10" ry="12" fill="#2d3748" transform="rotate(15 62 50)" />
+                <!-- Eyes -->
+                <circle cx="38" cy="48" r="3" fill="#ffffff" />
+                <circle cx="62" cy="48" r="3" fill="#ffffff" />
+                <!-- Snout/Nose -->
+                <path d="M50,56 C46,56 44,59 44,61 C44,63 46,65 50,65 C54,65 56,63 56,61 C56,59 54,56 50,56 Z" fill="#2d3748"/>
+                <!-- Leaf headband -->
+                <path d="M30,35 Q50,42 70,35" fill="none" stroke="#48bb78" stroke-width="3" />
+                <path d="M50,38 Q45,28 50,22 Q55,28 50,38 Z" fill="#48bb78" />
+              </svg>
+            </div>
+            <div class="avatar-option" data-avatar-id="avatar-tiger" title="Leaf Tiger">
+              <svg viewBox="0 0 100 100" width="48" height="48">
+                <!-- Tiger Ears -->
+                <circle cx="28" cy="28" r="12" fill="#ed8936" />
+                <circle cx="28" cy="28" r="8" fill="#fbd38d" />
+                <circle cx="72" cy="28" r="12" fill="#ed8936" />
+                <circle cx="72" cy="28" r="8" fill="#fbd38d" />
+                <!-- Head -->
+                <circle cx="50" cy="55" r="32" fill="#ed8936" />
+                <!-- Face Inner -->
+                <path d="M26,55 Q50,42 74,55 Q74,75 50,85 Q26,75 26,55 Z" fill="#fbd38d" opacity="0.9"/>
+                <!-- Eyes -->
+                <circle cx="38" cy="52" r="3.5" fill="#2d3748" />
+                <circle cx="62" cy="52" r="3.5" fill="#2d3748" />
+                <!-- Tiger Stripes -->
+                <path d="M18,52 L26,53 M18,58 L24,58 M82,52 L74,53 M82,58 L76,58 M50,23 L50,32" fill="none" stroke="#2d3748" stroke-width="3" stroke-linecap="round"/>
+                <!-- Nose -->
+                <polygon points="50,60 45,56 55,56" fill="#2d3748"/>
+                <!-- Green crown leaf -->
+                <path d="M50,23 Q40,15 50,8 Q60,15 50,23 Z" fill="#48bb78" />
+              </svg>
+            </div>
+            <div class="avatar-option" data-avatar-id="avatar-koala" title="Green Koala">
+              <svg viewBox="0 0 100 100" width="48" height="48">
+                <!-- Koala Ears -->
+                <circle cx="25" cy="35" r="18" fill="#a0aec0" />
+                <circle cx="25" cy="35" r="12" fill="#edf2f7" />
+                <circle cx="75" cy="35" r="18" fill="#a0aec0" />
+                <circle cx="75" cy="35" r="12" fill="#edf2f7" />
+                <!-- Head -->
+                <circle cx="50" cy="58" r="30" fill="#a0aec0" />
+                <circle cx="50" cy="58" r="26" fill="#cbd5e0" />
+                <!-- Eyes -->
+                <circle cx="38" cy="52" r="3" fill="#2d3748" />
+                <circle cx="62" cy="52" r="3" fill="#2d3748" />
+                <!-- Big Nose -->
+                <ellipse cx="50" cy="62" rx="7" ry="11" fill="#2d3748" />
+                <!-- Eucalyptus Leaf -->
+                <path d="M25,58 Q10,65 15,75 Q25,75 28,68 Z" fill="#48bb78" />
+              </svg>
+            </div>
+            <div class="avatar-option" data-avatar-id="avatar-deer" title="Nature Deer">
+              <svg viewBox="0 0 100 100" width="48" height="48">
+                <!-- Antlers -->
+                <path d="M35,30 Q20,15 15,22 M30,22 Q18,10 24,6 M65,30 Q80,15 85,22 M70,22 Q82,10 76,6" fill="none" stroke="#718096" stroke-width="3" stroke-linecap="round"/>
+                <!-- Head -->
+                <ellipse cx="50" cy="55" rx="26" ry="30" fill="#dd6b20" />
+                <ellipse cx="50" cy="58" rx="20" ry="24" fill="#fbd38d" />
+                <!-- Eyes -->
+                <circle cx="38" cy="50" r="3" fill="#2d3748" />
+                <circle cx="62" cy="50" r="3" fill="#2d3748" />
+                <ellipse cx="38" cy="50" rx="1.5" ry="1.5" fill="#ffffff" />
+                <!-- Nose -->
+                <circle cx="50" cy="62" r="3.5" fill="#2d3748" />
+                <!-- Ears -->
+                <path d="M24,40 Q10,32 18,25 Z" fill="#dd6b20" />
+                <path d="M76,40 Q90,32 82,25 Z" fill="#dd6b20" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- File Upload Input (Hidden by default) -->
+          <div id="upload-avatar-container" class="upload-zone hide">
+            <input type="file" id="input-avatar-file" accept="image/*">
+            <div class="upload-placeholder">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              <span>Click or Drag photo here</span>
+              <span class="file-spec">JPG, PNG up to 2MB</span>
+            </div>
+            <div id="upload-preview" class="upload-preview-container hide">
+              <img id="img-uploaded" src="" alt="Uploaded image">
+              <button type="button" id="btn-remove-uploaded" class="btn-danger">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customizer Options -->
+        <div class="form-group">
+          <label>Card Color theme</label>
+          <div class="theme-picker">
+            <button type="button" class="theme-swatch active" data-theme="emerald" title="Emerald Forest" style="background: linear-gradient(135deg, #0f5132, #198754)"></button>
+            <button type="button" class="theme-swatch" data-theme="cyber" title="Cyber Lime" style="background: linear-gradient(135deg, #052c24, #20c997)"></button>
+            <button type="button" class="theme-swatch" data-theme="dark" title="Carbon Gold" style="background: linear-gradient(135deg, #0a0e17, #1e293b)"></button>
+            <button type="button" class="theme-swatch" data-theme="aurora" title="White Aurora" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border: 2px solid #ced4da;"></button>
+          </div>
+        </div>
+
+        <!-- Holographic Opacity Slider -->
+        <div class="form-group">
+          <label for="slider-holo">Holographic Intensity</label>
+          <div class="range-container">
+            <input type="range" id="slider-holo" min="0" max="100" value="40">
+            <span id="label-holo">40%</span>
+          </div>
+        </div>
+
+        <!-- Glow Toggle -->
+        <div class="form-group flex-row">
+          <label for="toggle-glow">Card Aura Glow</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-glow" checked>
+            <span class="slider-round"></span>
+          </label>
+        </div>
+      </form>
+    </section>
+
+    <!-- Center Panel: Interactive Card Display -->
+    <section class="panel-preview">
+      <div class="preview-actions-top">
+        <span class="preview-status">Preview Mode: 3D Active</span>
+        <button type="button" id="btn-toggle-view" class="btn-secondary">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 6px;">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+          </svg> Flip Card
+        </button>
+      </div>
+
+      <!-- Card Stage Container -->
+      <div class="card-stage" id="card-stage">
+        <!-- 3D Perspective Card Wrapper -->
+        <div class="card-perspective" id="card-perspective">
+          <div class="fighter-card" id="fighter-card">
+            
+            <!-- CARD FRONT -->
+            <div class="card-face card-front theme-emerald" id="card-front-face">
+              <!-- Holographic Film Overlay -->
+              <div class="card-holo" id="card-holo-overlay"></div>
+              <div class="card-glow-reflection"></div>
+              
+              <!-- Card Header -->
+              <div class="card-header-logo">
+                <div class="card-logo-container">
+                  <svg viewBox="0 0 100 100" class="card-logo-svg" width="30" height="30">
+                    <path d="M50,15 C65,15 80,25 80,45 C80,70 50,90 50,90 C50,90 20,70 20,45 C20,25 35,15 50,15 Z" fill="none" stroke="#ffffff" stroke-width="8"/>
+                    <path d="M50,30 Q60,40 50,55 Q40,40 50,30 Z" fill="#ffffff" />
+                  </svg>
+                  <div class="card-brand-details">
+                    <span class="card-brand-name">gooddot</span>
+                    <span class="card-brand-sub">GREEN FIGHTER</span>
+                  </div>
+                </div>
+                <div class="card-tech-chip">
+                  <svg viewBox="0 0 100 100" class="chip-svg" width="35" height="30">
+                    <rect x="10" y="10" width="80" height="80" rx="10" fill="url(#chipGradient)" stroke="#ffffff" stroke-width="2"/>
+                    <line x1="10" y1="35" x2="90" y2="35" stroke="#ffffff" stroke-width="2"/>
+                    <line x1="10" y1="65" x2="90" y2="65" stroke="#ffffff" stroke-width="2"/>
+                    <line x1="35" y1="10" x2="35" y2="90" stroke="#ffffff" stroke-width="2"/>
+                    <line x1="65" y1="10" x2="65" y2="90" stroke="#ffffff" stroke-width="2"/>
+                    <defs>
+                      <linearGradient id="chipGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ecc94b" />
+                        <stop offset="100%" stop-color="#d69e2e" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Main Card Body -->
+              <div class="card-body-layout">
+                <!-- Left: Profile pic & ID Code -->
+                <div class="card-profile-col">
+                  <div class="card-avatar-frame" id="card-avatar-container">
+                    <!-- Default Animal Avatar Panda will be rendered here -->
+                    <svg viewBox="0 0 100 100" id="card-avatar-svg" width="100%" height="100%">
+                      <!-- Injected via app.js -->
+                    </svg>
+                    <img id="card-avatar-img" class="hide" src="" alt="Avatar Picture">
+                  </div>
+                  <div class="card-serial-wrapper">
+                    <span class="card-label">ID CODE</span>
+                    <span class="card-value" id="card-preview-id">GD-GF-2026-8842</span>
+                  </div>
+                </div>
+
+                <!-- Right: Credentials & Statistics -->
+                <div class="card-details-col">
+                  <!-- Name -->
+                  <div class="credential-row">
+                    <span class="card-label">FIGHTER NAME</span>
+                    <h3 class="card-value-highlight" id="card-preview-name">Green Fighter</h3>
+                  </div>
+
+                  <!-- Rank (Dynamic Badge & Text) -->
+                  <div class="credential-row rank-container-preview">
+                    <div>
+                      <span class="card-label">CURRENT RANK</span>
+                      <div class="rank-name-badge" id="card-preview-rank-name">Rank 1: Sprout Cadet</div>
+                    </div>
+                    <div class="card-rank-badge-icon" id="card-preview-rank-icon">
+                      <!-- SVG Badge injected dynamically based on rank -->
+                    </div>
+                  </div>
+
+                  <!-- Product Specs -->
+                  <div class="card-product-specs">
+                    <div class="spec-subrow">
+                      <span class="card-label">BEST PRODUCT FOR YOU</span>
+                      <span class="card-value-inline" id="card-preview-best">Vegicken Chunks</span>
+                    </div>
+                    <div class="spec-subrow">
+                      <span class="card-label">FAVORITE PRODUCT</span>
+                      <span class="card-value-inline" id="card-preview-fav">Proteiz</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Footer Slogan -->
+              <footer class="card-footer">
+                <span class="slogan-text">save lives while enjoying the taste with gooddot</span>
+                <span class="card-ver">VERIFIED AUTHENTIC</span>
+              </footer>
+            </div>
+
+            <!-- CARD BACK -->
+            <div class="card-face card-back theme-emerald" id="card-back-face">
+              <!-- Holographic Film Overlay -->
+              <div class="card-holo" id="card-holo-overlay-back"></div>
+              
+              <!-- Back Grid Pattern -->
+              <div class="card-back-grid"></div>
+
+              <!-- Back Header -->
+              <div class="card-back-header">
+                <span class="back-title">THE GREEN FIGHTER CONTRACT</span>
+                <span class="back-subtitle">MEMBER EXCLUSIVE</span>
+              </div>
+
+              <!-- Back Content -->
+              <div class="card-back-body">
+                <p class="pledge-text">
+                  "I pledge to promote compassion over violence, protect innocent lives, and choose sustainable plant-based alternatives that nourish my body and protect the ecosystem."
+                </p>
+
+                <div class="card-back-interactive-area">
+                  <!-- Custom SVG QR code -->
+                  <div class="qr-container">
+                    <svg viewBox="0 0 100 100" class="qr-svg" width="65" height="65">
+                      <!-- Border -->
+                      <rect x="5" y="5" width="90" height="90" fill="#ffffff" rx="4" />
+                      <!-- QR Patterns -->
+                      <!-- Top Left Outer Box -->
+                      <rect x="15" y="15" width="20" height="20" fill="var(--primary-color)"/>
+                      <rect x="20" y="20" width="10" height="10" fill="#ffffff"/>
+                      <rect x="23" y="23" width="4" height="4" fill="var(--primary-color)"/>
+                      <!-- Top Right Outer Box -->
+                      <rect x="65" y="15" width="20" height="20" fill="var(--primary-color)"/>
+                      <rect x="70" y="20" width="10" height="10" fill="#ffffff"/>
+                      <rect x="73" y="23" width="4" height="4" fill="var(--primary-color)"/>
+                      <!-- Bottom Left Outer Box -->
+                      <rect x="15" y="65" width="20" height="20" fill="var(--primary-color)"/>
+                      <rect x="20" y="70" width="10" height="10" fill="#ffffff"/>
+                      <rect x="23" y="73" width="4" height="4" fill="var(--primary-color)"/>
+                      <!-- Random QR Dots -->
+                      <rect x="42" y="15" width="6" height="6" fill="var(--primary-color)"/>
+                      <rect x="50" y="25" width="6" height="6" fill="var(--primary-color)"/>
+                      <rect x="42" y="35" width="6" height="6" fill="var(--primary-color)"/>
+                      <rect x="15" y="45" width="6" height="12" fill="var(--primary-color)"/>
+                      <rect x="28" y="45" width="12" height="6" fill="var(--primary-color)"/>
+                      <rect x="48" y="48" width="8" height="8" fill="var(--primary-color)"/>
+                      <rect x="65" y="45" width="12" height="6" fill="var(--primary-color)"/>
+                      <rect x="78" y="45" width="6" height="12" fill="var(--primary-color)"/>
+                      <rect x="42" y="65" width="6" height="12" fill="var(--primary-color)"/>
+                      <rect x="54" y="65" width="12" height="6" fill="var(--primary-color)"/>
+                      <rect x="50" y="78" width="6" height="6" fill="var(--primary-color)"/>
+                      <rect x="65" y="78" width="18" height="6" fill="var(--primary-color)"/>
+                      <!-- Center Logo leaf -->
+                      <path d="M50,42 C54,42 58,46 58,50 C58,54 50,58 50,58 C50,58 42,54 42,50 C42,46 46,42 50,42 Z" fill="#48bb78" />
+                    </svg>
+                    <span class="qr-label">SCAN TO JOIN MISSION</span>
+                  </div>
+
+                  <!-- Statistics -->
+                  <div class="stats-container">
+                    <div class="stat-box">
+                      <span class="stat-number" id="card-preview-lives">10</span>
+                      <span class="stat-desc">Animal Lives Saved / Year</span>
+                    </div>
+                    <div class="stat-box">
+                      <span class="stat-number">100%</span>
+                      <span class="stat-desc">Cruelty-Free Power</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Footer -->
+              <footer class="card-footer">
+                <span class="slogan-text">save lives while enjoying the taste with gooddot</span>
+                <span class="card-ver">© GOODDOT FOODS PVT. LTD.</span>
+              </footer>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="preview-actions-bottom">
+        <button type="button" id="btn-download" class="btn-primary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg> Download Green Fighter Card
+        </button>
+        <button type="button" id="btn-share" class="btn-secondary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>
+          </svg> Share Credentials
+        </button>
+      </div>
+
+      <div class="perspective-instructions">
+        <span>💡 Move cursor/hover over the card to tilt it in 3D space!</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Section: Rank Progression & Gooddot Philosophy -->
+  <section class="section-ranks-info">
+    <div class="section-header">
+      <h2>Gooddot Green Fighter Ranks</h2>
+      <p>Every plant-based meal makes a difference. Advance through the ranks by saving lives.</p>
+    </div>
+
+    <!-- Ranks Grid -->
+    <div class="ranks-info-grid">
+      <!-- Rank 1 Card -->
+      <div class="rank-info-card active" data-rank-id="rank1">
+        <div class="rank-card-header">
+          <div class="rank-info-icon" id="info-icon-rank1"></div>
+          <div>
+            <h3>Sprout Cadet</h3>
+            <span class="rank-saved-label">10 Animal Lives Saved</span>
+          </div>
+        </div>
+        <p>Entering the plant-based lifestyle. Swapping dairy or meat for plant items once or twice a week.</p>
+        <div class="badge-status-tag">Current / Selected</div>
+      </div>
+
+      <!-- Rank 2 Card -->
+      <div class="rank-info-card" data-rank-id="rank2">
+        <div class="rank-card-header">
+          <div class="rank-info-icon" id="info-icon-rank2"></div>
+          <div>
+            <h3>Eco Defender</h3>
+            <span class="rank-saved-label">50 Animal Lives Saved</span>
+          </div>
+        </div>
+        <p>Regular defender. Substituting animal meats with Gooddot Vegicken Chunks and Proteiz several times a week.</p>
+      </div>
+
+      <!-- Rank 3 Card -->
+      <div class="rank-info-card" data-rank-id="rank3">
+        <div class="rank-card-header">
+          <div class="rank-info-icon" id="info-icon-rank3"></div>
+          <div>
+            <h3>Kindness Sentinel</h3>
+            <span class="rank-saved-label">150 Animal Lives Saved</span>
+          </div>
+        </div>
+        <p>Spreading the mission. Regularly serving delicious plant-based food to family and friends.</p>
+      </div>
+
+      <!-- Rank 4 Card -->
+      <div class="rank-info-card" data-rank-id="rank4">
+        <div class="rank-card-header">
+          <div class="rank-info-icon" id="info-icon-rank4"></div>
+          <div>
+            <h3>Compassion Captain</h3>
+            <span class="rank-saved-label">500 Animal Lives Saved</span>
+          </div>
+        </div>
+        <p>Leader of change. Supporting animal rescue initiatives and eating cruelty-free food daily.</p>
+      </div>
+
+      <!-- Rank 5 Card -->
+      <div class="rank-info-card" data-rank-id="rank5">
+        <div class="rank-card-header">
+          <div class="rank-info-icon" id="info-icon-rank5"></div>
+          <div>
+            <h3>Green Guardian</h3>
+            <span class="rank-saved-label">1,000 Animal Lives Saved</span>
+          </div>
+        </div>
+        <p>An elite guardian of nature. Consuming a 100% plant-based diet and actively advocating for animal safety.</p>
+      </div>
+
+      <!-- Rank 6 Card -->
+      <div class="rank-info-card" data-rank-id="rank6">
+        <div class="rank-card-header">
+          <div class="rank-info-icon" id="info-icon-rank6"></div>
+          <div>
+            <h3>Green Fighter Supreme</h3>
+            <span class="rank-saved-label">5,000+ Animal Lives Saved</span>
+          </div>
+        </div>
+        <p>A legend. Dedicating actions, eating habits, and community efforts to save thousands of animals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-msg">
+        "Save lives while enjoying the taste with gooddot"
+      </div>
+      <div class="footer-copyright">
+        &copy; 2026 Gooddot Foods. Built for compassion.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JavaScript logic -->
+  <script src="app.js"></script>
+</body>
+</html>
